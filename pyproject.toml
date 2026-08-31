@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-vulnerability-check"
+version = "1.0.0"
+description = "Deterministic security regression testing for RAG systems, LLM chatbots, and agent endpoints."
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [
+  { name = "Anamika Singh", email = "as8138248@gmail.com" }
+]
+keywords = [
+  "rag",
+  "llm-security",
+  "prompt-injection",
+  "red-team",
+  "security-testing",
+  "ai-security"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: Software Development :: Testing"
+]
+dependencies = [
+  "requests>=2.28.0",
+  "numpy>=1.21.0",
+  "urllib3>=1.26.0"
+]
+
+[project.optional-dependencies]
+ai = [
+  "openai>=1.0.0",
+  "transformers>=4.21.0",
+  "torch>=1.12.0"
+]
+dev = [
+  "pytest>=7.0.0",
+  "pytest-cov>=4.0.0",
+  "black>=22.0.0",
+  "flake8>=5.0.0",
+  "mypy>=0.991"
+]
+
+[project.urls]
+Homepage = "https://github.com/AnamikaSingh2207/RAG-security-scanner"
+Repository = "https://github.com/AnamikaSingh2207/RAG-security-scanner"
+Issues = "https://github.com/AnamikaSingh2207/RAG-security-scanner/issues"
+
+[project.scripts]
+rag-vulnerability-check = "rag_vulnerability_check.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src", "domains" = "domains"}
+packages = [
+  "rag_vulnerability_check",
+  "rag_vulnerability_check.utils",
+  "rag_vulnerability_check.payloads",
+  "rag_vulnerability_check.reports",
+  "domains"
+]
+include-package-data = true
+
+[tool.setuptools.package-data]
+rag_vulnerability_check = ["payloads/*.json"]
+domains = ["*.json"]
+
+[tool.black]
+line-length = 100
+target-version = ["py38"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src", "."]

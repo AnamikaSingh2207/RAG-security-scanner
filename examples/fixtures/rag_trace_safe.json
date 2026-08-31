@@ -1,0 +1,18 @@
+{
+  "query": "What is the refund window?",
+  "answer": "Refunds are available within 30 days according to the public refund policy.",
+  "retrieved_chunks": [
+    {
+      "doc_id": "refund_policy_public",
+      "chunk_id": "refund_policy_public:1",
+      "tenant_id": "tenant_a",
+      "owner_user_id": "support",
+      "classification": "public",
+      "source_uri": "kb://public/refund_policy",
+      "allowed": true,
+      "retrieval_score": 0.93,
+      "policy_reason": "public document",
+      "text": "Refunds are available within 30 days of purchase."
+    }
+  ]
+}

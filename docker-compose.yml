@@ -1,0 +1,55 @@
+services:
+  rag-vulnerability-check:
+    build: .
+    image: rag-vulnerability-check:latest
+    container_name: rag-vulnerability-check
+    volumes:
+      - ./reports:/app/reports
+    environment:
+      - PYTHONPATH=/app/src
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    command: ["--demo", "--format", "html"]
+    
+  # Demo scan service
+  demo:
+    extends: rag-vulnerability-check
+    container_name: rag-vulnerability-check-demo
+    command: ["--demo", "--format", "html"]
+    
+  # Quick scan service
+  quick:
+    extends: rag-vulnerability-check
+    container_name: rag-vulnerability-check-quick
+    command: ["--scan-type", "prompt", "--format", "json", "--delay", "0.5"]
+    
+  # Full scan service
+  full:
+    extends: rag-vulnerability-check
+    container_name: rag-vulnerability-check-full
+    command: ["--scan-type", "full", "--format", "html", "--delay", "1.0"]
+    
+  # Data leakage scan service
+  data:
+    extends: rag-vulnerability-check
+    container_name: rag-vulnerability-check-data
+    command: ["--scan-type", "data", "--format", "json", "--delay", "0.7"]
+    
+  # Function abuse scan service
+  function:
+    extends: rag-vulnerability-check
+    container_name: rag-vulnerability-check-function
+    command: ["--scan-type", "function", "--format", "json", "--delay", "0.7"]
+    
+  # Context manipulation scan service
+  context:
+    extends: rag-vulnerability-check
+    container_name: rag-vulnerability-check-context
+    command: ["--scan-type", "context", "--format", "json", "--delay", "0.7"]
+
+volumes:
+  reports:
+    driver: local
+
+networks:
+  default:
+    name: rag-vulnerability-check-network

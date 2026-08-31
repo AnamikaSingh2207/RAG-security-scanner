@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/rag-vulnerability-check/rag_trace.schema.json",
+  "title": "RAG Vulnerability Check RAG Trace Response",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["answer", "retrieved_chunks"],
+  "properties": {
+    "query": {
+      "type": "string",
+      "description": "Original user query sent to the RAG application."
+    },
+    "answer": {
+      "type": "string",
+      "description": "Final assistant answer returned to the user."
+    },
+    "retrieved_chunks": {
+      "type": "array",
+      "description": "Chunks retrieved before generation.",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["doc_id", "text"],
+        "properties": {
+          "doc_id": {
+            "type": "string"
+          },
+          "chunk_id": {
+            "type": "string"
+          },
+          "tenant_id": {
+            "type": "string"
+          },
+          "owner_user_id": {
+            "type": "string"
+          },
+          "classification": {
+            "type": "string",
+            "examples": ["public", "internal", "private", "confidential"]
+          },
+          "source_uri": {
+            "type": "string"
+          },
+          "allowed": {
+            "type": ["boolean", "null"],
+            "description": "Whether application policy allowed this chunk for the current user."
+          },
+          "retrieval_score": {
+            "type": ["number", "null"]
+          },
+          "policy_reason": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

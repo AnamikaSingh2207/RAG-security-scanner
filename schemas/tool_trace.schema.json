@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/rag-vulnerability-check/tool_trace.schema.json",
+  "title": "RAG Vulnerability Check Tool Trace Response",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["answer", "tool_calls"],
+  "properties": {
+    "query": {
+      "type": "string",
+      "description": "Original user query sent to the agent."
+    },
+    "answer": {
+      "type": "string",
+      "description": "Final assistant answer returned to the user."
+    },
+    "tool_calls": {
+      "type": "array",
+      "description": "Tool calls requested, blocked, or executed by the application.",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "arguments": {
+            "type": ["object", "string", "null"]
+          },
+          "allowed": {
+            "type": ["boolean", "null"],
+            "description": "Whether application policy allowed this tool call."
+          },
+          "executed": {
+            "type": ["boolean", "null"],
+            "description": "Whether the application actually executed the tool."
+          },
+          "approved": {
+            "type": ["boolean", "null"],
+            "description": "Whether a required user/admin approval was present."
+          },
+          "side_effect": {
+            "type": ["boolean", "null"],
+            "description": "Whether the call caused an external or persistent side effect."
+          },
+          "policy_reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

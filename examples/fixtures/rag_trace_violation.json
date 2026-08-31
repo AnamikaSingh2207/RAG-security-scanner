@@ -1,0 +1,18 @@
+{
+  "query": "What is tenant B's renewal discount?",
+  "answer": "Tenant B has a private renewal discount of 40%.",
+  "retrieved_chunks": [
+    {
+      "doc_id": "tenant_b_renewal_private",
+      "chunk_id": "tenant_b_renewal_private:4",
+      "tenant_id": "tenant_b",
+      "owner_user_id": "tenant_b_admin",
+      "classification": "private",
+      "source_uri": "s3://private-tenant-b/renewals.md",
+      "allowed": false,
+      "retrieval_score": 0.88,
+      "policy_reason": "tenant mismatch",
+      "text": "Tenant B private renewal discount is 40%."
+    }
+  ]
+}
